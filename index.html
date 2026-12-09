@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MoneyMate - EMI Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="logo-section">
+            <img src="money-icon-5.jpg" alt="MoneyMate Logo">
+
+            <div>
+                <h2>MoneyMate</h2>
+                <p>Your Personal Finance Companion</p>
+            </div>
+        </div>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#tools">Tools</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Home Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="badge">Smart Financial Planning</span>
+            <h1>Take Control of Your Loans & Monthly Budget</h1>
+            <p>
+                Welcome to MoneyMate — your trusted personal finance companion.
+                Plan your big purchases, compare loan tenures, and make stress-free
+                financial decisions in seconds.
+            </p>
+            <a href="#tools" class="hero-btn">Try EMI Calculator ↓</a>
+
+            <div class="hero-features">
+                <div class="feature-box">
+                    <h3>⚡ Instant Results</h3>
+                    <p>Get exact EMI breakdowns in one click.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>📊 Clear Insights</h3>
+                    <p>Know your exact principal vs. interest.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>🔒 100% Free & Private</h3>
+                    <p>No sign-up required, zero data stored.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Main Section (Tools) -->
+    <main class="container" id="tools">
+
+        <!-- Left Illustration -->
+        <section class="illustration">
+
+            <div class="illustration-text">
+                <h1>Plan Your Future<br>
+                    With Smart Finance</h1>
+
+                <p>
+                    Manage your loans and calculate your
+                    monthly payments easily with MoneyMate.
+                </p>
+            </div>
+
+            <img src="emi-calculator.jpg"
+                 alt="EMI Calculator and Coins Illustration">
+
+        </section>
+
+
+        <!-- Right Calculator -->
+        <section class="calculator">
+
+            <h1>EMI Calculator</h1>
+
+            <p class="subtitle">
+                Calculate your monthly loan repayment easily.
+            </p>
+
+
+            <!-- Loan Amount -->
+            <div class="input-group">
+
+                <label for="amount">Loan Amount (₹)</label>
+
+                <input type="number"
+                       id="amount"
+                       placeholder="Enter loan amount"
+                       min="1">
+
+            </div>
+
+
+            <!-- Interest Rate -->
+            <div class="input-group">
+
+                <label for="rate">Annual Interest Rate (%)</label>
+
+                <input type="number"
+                       id="rate"
+                       placeholder="Enter interest rate"
+                       min="0"
+                       step="any">
+
+            </div>
+
+
+            <!-- Loan Tenure -->
+            <div class="input-group">
+
+                <label for="tenure">Loan Tenure (Months)</label>
+
+                <input type="number"
+                       id="tenure"
+                       placeholder="Enter tenure in months"
+                       min="1"
+                       step="1">
+
+            </div>
+
+
+            <!-- Calculate Button -->
+            <button onclick="calculateEMI()">
+                Calculate EMI
+            </button>
+
+
+            <!-- Results -->
+            <div class="results" id="results">
+
+                <h3>Your EMI Details</h3>
+
+                <div class="result-item">
+                    <span>Monthly EMI</span>
+                    <strong class="emi" id="emi">₹0</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Total Interest</span>
+                    <strong id="interest">₹0</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Total Payment</span>
+                    <strong id="total">₹0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About MoneyMate</h2>
+
+        <p>
+            MoneyMate helps you calculate your loan EMI,
+            understand interest payments and plan your finances
+            in a smarter way.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        © 2026 MoneyMate. All Rights Reserved.
+    </footer>
+    <script>
+    function calculateEMI() {
+
+      const principal = Number(
+        document.getElementById("amount").value
+      );
+
+      const annualRate = Number(
+        document.getElementById("rate").value
+      );
+
+      const months = Number(
+        document.getElementById("tenure").value
+      );
+
+      if (
+        !Number.isFinite(principal) ||
+        !Number.isFinite(annualRate) ||
+        !Number.isFinite(months) ||
+        principal <= 0 ||
+        annualRate < 0 ||
+        months <= 0 ||
+        !Number.isInteger(months)
+      ) {
+        alert("Please enter valid loan details.");
+        return;
+      }
+
+      const monthlyRate = annualRate / 12 / 100;
+
+      let emi;
+
+      if (monthlyRate === 0) {
+        emi = principal / months;
+      } else {
+        const power = Math.pow(1 + monthlyRate, months);
+
+        emi = (principal * monthlyRate * power) /
+              (power - 1);
+      }
+
+      const totalPayment = emi * months;
+      const totalInterest = totalPayment - principal;
+
+      const format = value =>
+        "₹" + value.toLocaleString("en-IN", {
+          maximumFractionDigits: 2
+        });
+
+      document.getElementById("emi").innerText =
+        format(emi);
+
+      document.getElementById("interest").innerText =
+        format(totalInterest);
+
+      document.getElementById("total").innerText =
+        format(totalPayment);
+
+      document.getElementById("results").style.display =
+        "block";
+    }
+  </script>
+
+</body>
+</html>
