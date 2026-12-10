@@ -24,9 +24,9 @@
         </div>
 
         <nav class="navbar">
-            <a href="#home">Home</a>
-            <a href="#tools">Tools</a>
-            <a href="#about">About</a>
+            <a href="#home" class="nav-link active" onclick="setActiveNav(this)">Home</a>
+            <a href="#tools" class="nav-link" onclick="setActiveNav(this)">Tools</a>
+            <a href="#about" class="nav-link" onclick="setActiveNav(this)">About</a>
         </nav>
 
     </header>
@@ -42,7 +42,7 @@
                 Plan your big purchases, compare loan tenures, and make stress-free
                 financial decisions in seconds.
             </p>
-            <a href="#tools" class="hero-btn">Try EMI Calculator ↓</a>
+            <a href="#tools" class="hero-btn" onclick="activateToolsTab()">Try EMI Calculator ↓</a>
 
             <div class="hero-features">
                 <div class="feature-box">
@@ -181,17 +181,33 @@
     </main>
 
 
-    <!-- About Section -->
+    <!-- Enhanced About Section -->
     <section class="about" id="about">
+        <div class="about-card">
+            <span class="about-badge">Why MoneyMate</span>
+            <h2>About MoneyMate</h2>
+            <p>
+                MoneyMate helps you calculate your loan EMI, understand interest
+                payments, and plan your finances in a smarter way. Whether you are
+                planning a home, car, or personal loan, see your monthly commitment
+                clearly before making a move.
+            </p>
 
-        <h2>About MoneyMate</h2>
-
-        <p>
-            MoneyMate helps you calculate your loan EMI,
-            understand interest payments and plan your finances
-            in a smarter way.
-        </p>
-
+            <div class="about-highlights">
+                <div class="about-pill">
+                    <strong>Years & Months</strong>
+                    <span>Flexible Tenure Switch</span>
+                </div>
+                <div class="about-pill">
+                    <strong>Principal & Interest</strong>
+                    <span>Clear Cost Split</span>
+                </div>
+                <div class="about-pill">
+                    <strong>Built for Clarity</strong>
+                    <span>Simple & Fast UI</span>
+                </div>
+            </div>
+        </div>
     </section>
 
 
@@ -200,8 +216,44 @@
         © 2026 MoneyMate. All Rights Reserved.
     </footer>
 
-<script>
-    let tenureUnit = "years"; // "years" ya "months"
+    <script>
+    // Navbar Active Tab Switch
+function setActiveNav(clickedLink) {
+    const navLinks = document.querySelectorAll(".nav-link");
+    navLinks.forEach((link) => link.classList.remove("active"));
+    clickedLink.classList.add("active");
+}
+
+function activateToolsTab() {
+    const toolsLink = document.querySelector('.nav-link[href="#tools"]');
+    if (toolsLink) {
+        setActiveNav(toolsLink);
+    }
+}
+
+// Scroll karne par bhi active tab apne aap switch ho
+window.addEventListener("scroll", () => {
+    const sections = ["home", "tools", "about"];
+    const scrollPos = window.scrollY + 180;
+
+    sections.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (!sec) return;
+
+        const top = sec.offsetTop;
+        const height = sec.offsetHeight;
+
+        if (scrollPos >= top && scrollPos < top + height) {
+            const targetLink = document.querySelector(`.nav-link[href="#${id}"]`);
+            if (targetLink) {
+                setActiveNav(targetLink);
+            }
+        }
+    });
+});
+
+// Loan Tenure Yr / Mo Switch
+let tenureUnit = "years";
 
 function setTenureUnit(unit) {
     tenureUnit = unit;
@@ -225,7 +277,6 @@ function setTenureUnit(unit) {
         tenureInput.min = "1";
     }
 
-    // Agar result box already khula hai aur valid input hai, toh turant update karein
     const resultsBox = document.getElementById("results");
     if (resultsBox.style.display === "block" && tenureInput.value.trim() !== "") {
         calculateEMI();
@@ -281,7 +332,7 @@ function calculateEMI() {
     document.getElementById("total").textContent = formatINR(totalPayment);
 
     document.getElementById("results").style.display = "block";
-}
-</script>
+}</script>
+
 </body>
 </html>
