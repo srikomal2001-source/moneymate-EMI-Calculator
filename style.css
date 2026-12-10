@@ -17,15 +17,20 @@ body {
 }
 
 
-/* Header */
+/* Header & Attractive Navbar */
 
 .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 18px 7%;
-    background: white;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 15px 7%;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(96, 69, 197, 0.08);
+    border-bottom: 1px solid #ece8fb;
 }
 
 .logo-section {
@@ -38,6 +43,7 @@ body {
     width: 48px;
     height: 48px;
     object-fit: contain;
+    border-radius: 10px;
 }
 
 .logo-section h2 {
@@ -48,26 +54,42 @@ body {
 .logo-section p {
     font-size: 12px;
     color: #777;
-    margin-top: 4px;
+    margin-top: 3px;
 }
 
 
-/* Navbar */
+/* Navbar Switch Tabs */
 
 .navbar {
     display: flex;
-    gap: 35px;
+    align-items: center;
+    gap: 8px;
+    background: #f4f1ff;
+    padding: 6px;
+    border-radius: 30px;
+    border: 1px solid #e3dcfa;
 }
 
-.navbar a {
+.nav-link {
     text-decoration: none;
-    color: #444;
-    font-size: 16px;
+    color: #4a4368;
+    font-size: 15px;
     font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 22px;
+    transition: all 0.25s ease;
 }
 
-.navbar a:hover {
-    color: #7656dc;
+.nav-link:hover:not(.active) {
+    background: #ffffff;
+    color: #6045c5;
+    box-shadow: 0 2px 8px rgba(96, 69, 197, 0.12);
+}
+
+.nav-link.active {
+    background: linear-gradient(90deg, #8561F5, #4D9CF7);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(100, 80, 200, 0.25);
 }
 
 
@@ -169,6 +191,12 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 65px;
+    scroll-margin-top: 85px;
+}
+
+.hero,
+.about {
+    scroll-margin-top: 80px;
 }
 
 
@@ -258,7 +286,6 @@ body {
     margin-bottom: 0;
 }
 
-/* Myntra-style Yr / Mo Switch */
 .tenure-switch {
     display: inline-flex;
     background: #f1eeff;
@@ -369,24 +396,83 @@ body {
 }
 
 
-/* About Section */
+/* Enhanced About Section */
 
 .about {
-    text-align: center;
-    padding: 45px 20px;
-    background: white;
+    padding: 55px 20px;
+    background: linear-gradient(180deg, #f8f9ff 0%, #f1edff 100%);
+    border-top: 1px solid #e6e0fa;
 }
 
-.about h2 {
-    color: #6045c5;
-    margin-bottom: 15px;
-}
-
-.about p {
-    color: #777;
-    max-width: 650px;
+.about-card {
+    max-width: 860px;
     margin: auto;
-    line-height: 1.7;
+    background: #ffffff;
+    padding: 40px 32px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(80, 60, 150, 0.08);
+    border: 1px solid #ece7fc;
+}
+
+.about-badge {
+    display: inline-block;
+    background: #ede8ff;
+    color: #6045c5;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.about-card h2 {
+    color: #6045c5;
+    font-size: 28px;
+    margin-bottom: 14px;
+}
+
+.about-card > p {
+    color: #666;
+    max-width: 640px;
+    margin: 0 auto 28px auto;
+    line-height: 1.75;
+    font-size: 15.5px;
+}
+
+.about-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.about-pill {
+    flex: 1;
+    min-width: 190px;
+    max-width: 240px;
+    background: #f7f5ff;
+    border: 1px solid #e3dcfa;
+    border-radius: 14px;
+    padding: 16px 14px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(96, 69, 197, 0.1);
+}
+
+.about-pill strong {
+    display: block;
+    color: #6045c5;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.about-pill span {
+    color: #777;
+    font-size: 13px;
 }
 
 
@@ -425,12 +511,18 @@ footer {
 
     .header {
         flex-direction: column;
-        gap: 14px;
-        padding: 16px;
+        gap: 12px;
+        padding: 14px 12px;
     }
 
     .navbar {
-        gap: 22px;
+        gap: 6px;
+        padding: 4px;
+    }
+
+    .nav-link {
+        font-size: 13.5px;
+        padding: 7px 14px;
     }
 
     .hero {
@@ -480,6 +572,12 @@ footer {
         margin: 18px auto 32px;
         padding: 0 14px;
         gap: 24px;
+        scroll-margin-top: 125px;
+    }
+
+    .hero,
+    .about {
+        scroll-margin-top: 120px;
     }
 
     .illustration-text {
@@ -516,6 +614,43 @@ footer {
 
     .result-item .emi {
         font-size: 15.5px;
+    }
+
+    .about {
+        padding: 34px 14px;
+    }
+
+    .about-card {
+        padding: 26px 18px;
+        border-radius: 16px;
+    }
+
+    .about-card h2 {
+        font-size: 23px;
+    }
+
+    .about-card > p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .about-highlights {
+        gap: 10px;
+    }
+
+    .about-pill {
+        min-width: 0;
+        flex: 1;
+        padding: 12px 8px;
+        border-radius: 12px;
+    }
+
+    .about-pill strong {
+        font-size: 12px;
+    }
+
+    .about-pill span {
+        font-size: 10.5px;
     }
 
 }
