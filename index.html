@@ -15,7 +15,7 @@
     <header class="header">
 
         <div class="logo-section">
-            <img src="money-icon-5.png.png" alt="MoneyMate Logo">
+            <img src="money-icon-5.jpg" alt="MoneyMate Logo">
 
             <div>
                 <h2>MoneyMate</h2>
@@ -121,10 +121,23 @@
             </div>
 
 
-            <!-- Loan Tenure (Yearly) -->
+            <!-- Loan Tenure with Yr / Mo Switch -->
             <div class="input-group">
 
-                <label for="tenure">Loan Tenure (Years)</label>
+                <div class="tenure-header">
+                    <label for="tenure" id="tenure-label">Loan Tenure (Years)</label>
+
+                    <div class="tenure-switch" role="group" aria-label="Tenure unit">
+                        <button type="button"
+                                class="unit-btn active"
+                                id="btn-years"
+                                onclick="setTenureUnit('years')">Yr</button>
+                        <button type="button"
+                                class="unit-btn"
+                                id="btn-months"
+                                onclick="setTenureUnit('months')">Mo</button>
+                    </div>
+                </div>
 
                 <input type="number"
                        id="tenure"
@@ -136,7 +149,7 @@
 
 
             <!-- Calculate Button -->
-            <button type="button" onclick="calculateEMI()">
+            <button type="button" class="calculate-btn" onclick="calculateEMI()">
                 Calculate EMI
             </button>
 
@@ -187,9 +200,39 @@
         © 2026 MoneyMate. All Rights Reserved.
     </footer>
 
+<script>
+    let tenureUnit = "years"; // "years" ya "months"
 
-    <script>
-      function formatINR(value) {
+function setTenureUnit(unit) {
+    tenureUnit = unit;
+
+    const btnYears = document.getElementById("btn-years");
+    const btnMonths = document.getElementById("btn-months");
+    const label = document.getElementById("tenure-label");
+    const tenureInput = document.getElementById("tenure");
+
+    if (unit === "years") {
+        btnYears.classList.add("active");
+        btnMonths.classList.remove("active");
+        label.textContent = "Loan Tenure (Years)";
+        tenureInput.placeholder = "Enter tenure in years";
+        tenureInput.min = "0.5";
+    } else {
+        btnMonths.classList.add("active");
+        btnYears.classList.remove("active");
+        label.textContent = "Loan Tenure (Months)";
+        tenureInput.placeholder = "Enter tenure in months";
+        tenureInput.min = "1";
+    }
+
+    // Agar result box already khula hai aur valid input hai, toh turant update karein
+    const resultsBox = document.getElementById("results");
+    if (resultsBox.style.display === "block" && tenureInput.value.trim() !== "") {
+        calculateEMI();
+    }
+}
+
+function formatINR(value) {
     return "₹" + Math.round(value).toLocaleString("en-IN");
 }
 
@@ -200,18 +243,26 @@ function calculateEMI() {
 
     const principal = parseFloat(amountInput.value);
     const annualRate = parseFloat(rateInput.value);
-    const tenureYears = parseFloat(tenureInput.value);
+    const rawTenure = parseFloat(tenureInput.value);
 
     if (
         isNaN(principal) || principal <= 0 ||
         isNaN(annualRate) || annualRate < 0 ||
-        isNaN(tenureYears) || tenureYears <= 0
+        isNaN(rawTenure) || rawTenure <= 0
     ) {
-        alert("Please enter valid positive values for Loan Amount, Interest Rate, and Tenure (in years).");
+        alert(
+            tenureUnit === "years"
+                ? "Please enter valid positive values for Loan Amount, Interest Rate, and Tenure (in years)."
+                : "Please enter valid positive values for Loan Amount, Interest Rate, and Tenure (in months)."
+        );
         return;
     }
 
-    const totalMonths = Math.round(tenureYears * 12);
+    const totalMonths =
+        tenureUnit === "years"
+            ? Math.round(rawTenure * 12)
+            : Math.round(rawTenure);
+
     const monthlyRate = annualRate / 12 / 100;
 
     let emi = 0;
@@ -231,7 +282,6 @@ function calculateEMI() {
 
     document.getElementById("results").style.display = "block";
 }
-    </script>
-
+</script>
 </body>
 </html>
