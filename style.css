@@ -246,6 +246,45 @@ body {
     margin-bottom: 9px;
 }
 
+.tenure-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.tenure-header label {
+    margin-bottom: 0;
+}
+
+/* Myntra-style Yr / Mo Switch */
+.tenure-switch {
+    display: inline-flex;
+    background: #f1eeff;
+    padding: 3px;
+    border-radius: 20px;
+    border: 1px solid #dcd4fa;
+}
+
+.unit-btn {
+    border: none;
+    background: transparent;
+    color: #555;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.unit-btn.active {
+    background: #6045c5;
+    color: white;
+    box-shadow: 0 2px 6px rgba(96, 69, 197, 0.25);
+}
+
 .input-group input {
     width: 100%;
     padding: 14px;
@@ -264,7 +303,7 @@ body {
 
 /* Calculate Button */
 
-.calculator button {
+.calculate-btn {
     width: 100%;
     padding: 15px;
     border: none;
@@ -277,7 +316,7 @@ body {
     transition: 0.3s;
 }
 
-.calculator button:hover {
+.calculate-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(100,80,200,0.25);
 }
@@ -394,7 +433,6 @@ footer {
         gap: 22px;
     }
 
-    /* Hero & Extra Top Space Fix */
     .hero {
         padding: 36px 14px;
     }
@@ -414,7 +452,6 @@ footer {
         font-size: 14px;
     }
 
-    /* 3 Boxes Ek Line Mein */
     .hero-features {
         flex-wrap: nowrap;
         gap: 8px;
@@ -439,7 +476,6 @@ footer {
         line-height: 1.3;
     }
 
-    /* Container & Calculator Card Spacing Fix */
     .container {
         margin: 18px auto 32px;
         padding: 0 14px;
